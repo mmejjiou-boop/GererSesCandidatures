@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Suivi de mes candidatures{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>📋</text></svg>">
+        {% block stylesheets %}
+        {% endblock %}
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body class="bg-gray-100 min-h-screen">
+        {% if app.user %}
+        <nav class="bg-white shadow-sm">
+            <div class="max-w-6xl mx-auto px-4 flex items-center justify-between h-14">
+                <div class="flex items-center gap-6">
+                    <a href="{{ path('app_home') }}" class="font-bold text-gray-800">📋 Suivi alternance</a>
+                    <a href="{{ path('app_entreprise_index') }}" class="text-sm text-gray-600 hover:text-blue-600">Entreprises</a>
+                    <a href="{{ path('app_candidature_index') }}" class="text-sm text-gray-600 hover:text-blue-600">Candidatures</a>
+                    <a href="{{ path('app_profil') }}" class="text-sm text-gray-600 hover:text-blue-600">Mon profil</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm text-gray-500">{{ app.user.email }}</span>
+                    <a href="{{ path('app_logout') }}" class="text-sm text-red-600 hover:underline">Déconnexion</a>
+                </div>
+            </div>
+        </nav>
+        {% endif %}
+
+        <main class="max-w-6xl mx-auto px-4 py-8">
+            {% block body %}{% endblock %}
+        </main>
+    </body>
+</html>

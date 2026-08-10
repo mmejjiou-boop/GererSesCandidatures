@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes entreprises{% endblock %}
+
+{% block body %}
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Mes entreprises</h1>
+    <a href="{{ path('app_entreprise_new') }}"
+       class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+        + Nouvelle entreprise
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-50 text-gray-500 text-left">
+            <tr>
+                <th class="px-4 py-3 font-medium">Nom</th>
+                <th class="px-4 py-3 font-medium">Ville</th>
+                <th class="px-4 py-3 font-medium">Secteur</th>
+                <th class="px-4 py-3 font-medium">Email</th>
+                <th class="px-4 py-3 font-medium">Téléphone</th>
+                <th class="px-4 py-3 font-medium text-right">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+        {% for entreprise in entreprises %}
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-medium text-gray-800">{{ entreprise.nom }}</td>
+                <td class="px-4 py-3 text-gray-600">{{ entreprise.ville }}</td>
+                <td class="px-4 py-3 text-gray-600">{{ entreprise.secteur }}</td>
+                <td class="px-4 py-3 text-gray-600">{{ entreprise.email }}</td>
+                <td class="px-4 py-3 text-gray-600">{{ entreprise.telephone }}</td>
+                <td class="px-4 py-3 text-right whitespace-nowrap">
+                    <a href="{{ path('app_entreprise_show', {'id': entreprise.id}) }}"
+                       class="text-blue-600 hover:underline">Voir</a>
+                    <a href="{{ path('app_entreprise_edit', {'id': entreprise.id}) }}"
+                       class="text-gray-600 hover:underline ml-3">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6" class="px-4 py-8 text-center text-gray-400">Aucune entreprise pour le moment.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

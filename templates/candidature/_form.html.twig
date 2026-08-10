@@ -1,0 +1,31 @@
+{{ form_start(form) }}
+    <div class="space-y-4">
+        <div>
+            {{ form_label(form.poste, 'Poste', {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.poste, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+            {{ form_errors(form.poste) }}
+        </div>
+
+        <div>
+            {{ form_label(form.statut, 'Statut', {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.statut, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'}}) }}
+            {{ form_errors(form.statut) }}
+        </div>
+
+        <div>
+            {{ form_label(form.dateEnvoi, "Date d'envoi", {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.dateEnvoi, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+            {{ form_errors(form.dateEnvoi) }}
+        </div>
+
+        <div>
+            {{ form_label(form.entreprise, 'Entreprise', {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.entreprise, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'}}) }}
+            {{ form_errors(form.entreprise) }}
+        </div>
+    </div>
+
+    <button class="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-lg transition">
+        {{ button_label|default('Enregistrer') }}
+    </button>
+{{ form_end(form) }}

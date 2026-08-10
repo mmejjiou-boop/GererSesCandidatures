@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ entreprise.nom }}{% endblock %}
+
+{% block body %}
+<div class="mb-6">
+    <a href="{{ path('app_entreprise_index') }}" class="text-sm text-gray-500 hover:text-blue-600">← Retour aux entreprises</a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm p-6 max-w-3xl">
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">{{ entreprise.nom }}</h1>
+        <p class="text-gray-500 mt-1">{{ entreprise.ville }}{% if entreprise.secteur %} · {{ entreprise.secteur }}{% endif %}</p>
+    </div>
+
+    <dl class="divide-y divide-gray-100">
+        <div class="flex justify-between py-3">
+            <dt class="text-gray-500">Adresse</dt>
+            <dd class="text-gray-800 text-right">{{ entreprise.adresse ?: '—' }}</dd>
+        </div>
+        <div class="flex justify-between py-3">
+            <dt class="text-gray-500">Code postal</dt>
+            <dd class="text-gray-800">{{ entreprise.codePostal ?: '—' }}</dd>
+        </div>
+        <div class="flex justify-between py-3">
+            <dt class="text-gray-500">Email</dt>
+            <dd class="text-gray-800">
+                {% if entreprise.email %}
+                    <a href="mailto:{{ entreprise.email }}" class="text-blue-600 hover:underline">{{ entreprise.email }}</a>
+                {% else %}—{% endif %}
+            </dd>
+        </div>
+        <div class="flex justify-between py-3">
+            <dt class="text-gray-500">Téléphone</dt>
+            <dd class="text-gray-800">{{ entreprise.telephone ?: '—' }}</dd>
+        </div>
+        <div class="flex justify-between py-3">
+            <dt class="text-gray-500">Site web</dt>
+            <dd class="text-gray-800 text-right">
+                {% if entreprise.siteWeb %}
+                    <a href="{{ entreprise.siteWeb }}" target="_blank" rel="noopener" class="text-blue-600 hover:underline break-all">{{ entreprise.siteWeb }}</a>
+                {% else %}—{% endif %}
+            </dd>
+        </div>
+        {% if entreprise.notes %}
+        <div class="py-3">
+            <dt class="text-gray-500 mb-1">Notes</dt>
+            <dd class="text-gray-800 whitespace-pre-line">{{ entreprise.notes }}</dd>
+        </div>
+        {% endif %}
+    </dl>
+
+    <div class="flex items-center gap-3 mt-6 pt-6 border-t border-gray-100">
+        <a href="{{ path('app_entreprise_edit', {'id': entreprise.id}) }}"
+           class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+            Modifier
+        </a>
+        {{ include('entreprise/_delete_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

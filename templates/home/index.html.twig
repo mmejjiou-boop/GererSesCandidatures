@@ -1,0 +1,142 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil — Suivi de mes candidatures{% endblock %}
+
+{% block body %}
+{% if app.user %}
+    <h1 class="text-2xl font-bold text-gray-800 mb-2">Bonjour {{ app.user.email }} 👋</h1>
+    <p class="text-gray-600 mb-8 max-w-2xl">
+        Bienvenue sur votre espace de suivi. Centralisez ici toutes vos démarches de recherche
+        d'alternance : ajoutez les entreprises qui vous intéressent, enregistrez chaque candidature
+        et suivez son avancement, du brouillon jusqu'à la réponse finale. Gardez aussi votre CV et
+        votre lettre de motivation à portée de main pour postuler plus vite.
+    </p>
+
+    {# Compteurs principaux #}
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <p class="text-3xl font-bold text-blue-600">{{ app.user.candidatures|length }}</p>
+            <p class="text-sm text-gray-500 mt-1">Candidatures</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <p class="text-3xl font-bold text-teal-600">{{ app.user.entreprises|length }}</p>
+            <p class="text-sm text-gray-500 mt-1">Entreprises</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6 flex items-center">
+            <a href="{{ path('app_candidature_new') }}" class="text-blue-600 font-medium hover:underline">
+                + Nouvelle candidature
+            </a>
+        </div>
+    </div>
+
+    {# Répartition par statut #}
+    {% set couleur = {
+        'Brouillon': 'bg-gray-100 text-gray-700',
+        'Envoyée': 'bg-blue-100 text-blue-700',
+        'Relancée': 'bg-amber-100 text-amber-700',
+        'Entretien': 'bg-purple-100 text-purple-700',
+        'Acceptée': 'bg-green-100 text-green-700',
+        'Refusée': 'bg-red-100 text-red-700'
+    } %}
+    {% set statuts = ['Brouillon', 'Envoyée', 'Relancée', 'Entretien', 'Acceptée', 'Refusée'] %}
+
+    <h2 class="text-lg font-semibold text-gray-800 mb-3">Répartition par statut</h2>
+    <div class="flex flex-wrap gap-3 mb-8">
+        {% for statut in statuts %}
+            {% set total = 0 %}
+            {% for candidature in app.user.candidatures %}
+                {% if candidature.statut.value == statut %}{% set total = total + 1 %}{% endif %}
+            {% endfor %}
+            <div class="bg-white rounded-xl shadow-sm px-5 py-4 text-center min-w-[110px]">
+                <p class="text-2xl font-bold text-gray-800">{{ total }}</p>
+                <span class="inline-block mt-1 px-2 py-1 rounded-full text-xs font-medium {{ couleur[statut] }}">
+                    {{ statut }}
+                </span>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {# Dernières candidatures #}
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-gray-800">Dernières candidatures</h2>
+                <a href="{{ path('app_candidature_index') }}" class="text-sm text-blue-600 hover:underline">Tout voir</a>
+            </div>
+            {% if app.user.candidatures|length > 0 %}
+                <ul class="divide-y divide-gray-100">
+                    {% for candidature in app.user.candidatures|slice(-5)|reverse %}
+                        <li class="py-3 flex items-center justify-between">
+                            <a href="{{ path('app_candidature_show', {'id': candidature.id}) }}"
+                               class="text-gray-800 hover:text-blue-600 font-medium">
+                                {{ candidature.poste }}
+                            </a>
+                            <span class="inline-block px-2 py-1 rounded-full text-xs font-medium {{ couleur[candidature.statut.value] ?? 'bg-gray-100 text-gray-700' }}">
+                                {{ candidature.statut.value }}
+                            </span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-gray-400 text-sm">Aucune candidature pour le moment.</p>
+            {% endif %}
+        </div>
+
+        {# Mes documents #}
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-gray-800">Mes documents</h2>
+                <a href="{{ path('app_profil') }}" class="text-sm text-blue-600 hover:underline">Gérer</a>
+            </div>
+            <ul class="space-y-3">
+                <li class="flex items-center justify-between">
+                    <span class="text-gray-700">CV</span>
+                    {% if app.user.cvFilename %}
+                        <span class="text-sm text-green-600 font-medium">✓ Ajouté</span>
+                    {% else %}
+                        <span class="text-sm text-red-500 font-medium">Manquant</span>
+                    {% endif %}
+                </li>
+                <li class="flex items-center justify-between">
+                    <span class="text-gray-700">Lettre de motivation</span>
+                    {% if app.user.lettreFilename %}
+                        <span class="text-sm text-green-600 font-medium">✓ Ajoutée</span>
+                    {% else %}
+                        <span class="text-sm text-red-500 font-medium">Manquante</span>
+                    {% endif %}
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    {# Raccourcis #}
+    <div class="flex gap-4 mt-6">
+        <a href="{{ path('app_entreprise_index') }}"
+           class="bg-white rounded-xl shadow-sm px-6 py-4 text-gray-700 hover:text-blue-600 hover:shadow transition">
+            Voir mes entreprises →
+        </a>
+        <a href="{{ path('app_candidature_index') }}"
+           class="bg-white rounded-xl shadow-sm px-6 py-4 text-gray-700 hover:text-blue-600 hover:shadow transition">
+            Voir mes candidatures →
+        </a>
+    </div>
+{% else %}
+    <div class="max-w-md mx-auto bg-white rounded-xl shadow-md p-8 text-center mt-10">
+        <h1 class="text-2xl font-bold text-gray-800 mb-3">Suivi de mes candidatures d'alternance</h1>
+        <p class="text-gray-600 mb-6">
+            Une application simple pour organiser votre recherche d'alternance :
+            suivez vos candidatures, gérez vos entreprises cibles et gardez vos documents au même endroit.
+        </p>
+        <div class="flex gap-3 justify-center">
+            <a href="{{ path('app_login') }}"
+               class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-lg transition">
+                Se connecter
+            </a>
+            <a href="{{ path('app_register') }}"
+               class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-5 py-2 rounded-lg transition">
+                Créer un compte
+            </a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

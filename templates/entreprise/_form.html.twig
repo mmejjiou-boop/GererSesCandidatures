@@ -1,0 +1,61 @@
+{{ form_start(form) }}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+            {{ form_label(form.nom, 'Nom', {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.nom, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+            {{ form_errors(form.nom) }}
+        </div>
+
+        <div>
+            {{ form_label(form.ville, 'Ville', {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.ville, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+            {{ form_errors(form.ville) }}
+        </div>
+
+        <div>
+            {{ form_label(form.secteur, 'Secteur', {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.secteur, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+            {{ form_errors(form.secteur) }}
+        </div>
+
+        <div>
+            {{ form_label(form.codePostal, 'Code postal', {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.codePostal, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+            {{ form_errors(form.codePostal) }}
+        </div>
+
+        <div class="md:col-span-2">
+            {{ form_label(form.adresse, 'Adresse', {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.adresse, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+            {{ form_errors(form.adresse) }}
+        </div>
+
+        <div>
+            {{ form_label(form.email, 'Email', {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.email, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+            {{ form_errors(form.email) }}
+        </div>
+
+        <div>
+            {{ form_label(form.telephone, 'Téléphone', {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.telephone, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+            {{ form_errors(form.telephone) }}
+        </div>
+
+        <div class="md:col-span-2">
+            {{ form_label(form.siteWeb, 'Site web', {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.siteWeb, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+            {{ form_errors(form.siteWeb) }}
+        </div>
+
+        <div class="md:col-span-2">
+            {{ form_label(form.notes, 'Notes', {label_attr: {class: 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.notes, {attr: {class: 'w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500', rows: 3}}) }}
+            {{ form_errors(form.notes) }}
+        </div>
+    </div>
+
+    <button class="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-lg transition">
+        {{ button_label|default('Enregistrer') }}
+    </button>
+{{ form_end(form) }}
